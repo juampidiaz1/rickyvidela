@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="es-AR" class="no-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className = "js";</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<title>Ricky Videla · Event manager · Mendoza</title>
+<meta name="description" content="Ricky Videla, event manager en Mendoza. Weddings, destination weddings, eventos corporativos y sociales, eventos de arte y cultura.">
+<link rel="canonical" href="https://rickyvidela.com.ar/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rickyvidela.com.ar/">
+<meta property="og:title" content="Ricky Videla · Event manager">
+<meta property="og:description" content="Weddings, eventos corporativos y sociales en Mendoza. No todas las historias necesitan un guion.">
+<meta property="og:image" content="https://rickyvidela.com.ar/og.jpg">
+<meta property="og:locale" content="es_AR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /*
+   * Sistema de medidas
+   * - Pantallas objetivo: computadora estándar 1440×900 (escala a 1920×1080) e iPhone de última gama 440×956.
+   * - Cada bloque principal ocupa exactamente una pantalla (100svh) en ambos formatos.
+   * - Un único margen lateral fluido (--g) y una grilla de 12 columnas (4 en móvil) alinean todo con el logo.
+   */
+  :root {
+    --black:#0a0a0a; --white:#fff; --grey:#6b6b6b; --soft:#f4f4f4;
+    --line:rgba(10,10,10,.12); --line-l:rgba(255,255,255,.16);
+    --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif; --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+    --g:clamp(20px, 5.5vw, 88px);      /* margen lateral: 24 px en iPhone, 79 px en 1440, 88 px en 1920 */
+    --col-gap:clamp(12px, 1.6vw, 28px);
+    --head:clamp(64px, 8.9svh, 88px);   /* alto del header: 64 px móvil, 80 px en 1440×900 */
+    --sec-y:clamp(40px, 8svh, 96px);    /* aire vertical inferior dentro de cada pantalla */
+    --rb:0px; /* alto de la franja superior (se quitó la de demo) */
+    --top:calc(var(--rb) + var(--head) + clamp(20px, 4svh, 48px));
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+  body { font-family:var(--sans); color:var(--black); background:var(--white); -webkit-font-smoothing:antialiased; line-height:1.6; font-size:16px; }
+  img, video { display:block; max-width:100%; }
+  a { color:inherit; text-decoration:none; }
+  button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
+
+  .wrap { width:100%; max-width:1760px; margin:0 auto; padding-inline:var(--g); }
+  .grid12 { display:grid; grid-template-columns:repeat(4, 1fr); column-gap:var(--col-gap); }
+  @media (min-width:900px){ .grid12 { grid-template-columns:repeat(12, 1fr); } }
+  .screen { min-height:100svh; }
+
+  .eyebrow { display:flex; align-items:center; gap:12px; font-size:11px; font-weight:500; letter-spacing:.32em; text-transform:uppercase; }
+  .eyebrow::before { content:""; width:32px; height:1px; background:currentColor; }
+  .display { font-family:var(--serif); font-weight:300; line-height:1.02; letter-spacing:-.01em; text-wrap:balance; }
+  .display em { font-style:italic; }
+  .h2 { font-size:clamp(2.3rem, min(5vw, 7.4svh), 4.6rem); }
+  .muted { color:var(--grey); }
+  .on-dark .muted { color:rgba(255,255,255,.62); }
+
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:12px; min-height:52px; padding:0 30px; font-size:11px; font-weight:500; letter-spacing:.26em; text-transform:uppercase; border:1px solid currentColor; transition:background .3s, color .3s, border-color .3s; white-space:nowrap; }
+  .btn-light { background:var(--white); color:var(--black); border-color:var(--white); } .btn-light:hover { background:transparent; color:var(--white); }
+  .btn-line-l { color:var(--white); border-color:rgba(255,255,255,.55); } .btn-line-l:hover { background:var(--white); color:var(--black); border-color:var(--white); }
+  .btn-dark { background:var(--black); color:var(--white); border-color:var(--black); } .btn-dark:hover { background:transparent; color:var(--black); }
+
+  /* ---------- Header ---------- */
+  .ribbon .long { display:none; } @media (min-width:700px){ .ribbon .long { display:inline; } .ribbon .short { display:none; } }
+  .ribbon { position:fixed; inset:0 0 auto; z-index:60; height:26px; display:flex; align-items:center; justify-content:center; background:var(--white); color:var(--black); font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; padding-inline:var(--g); text-align:center; }
+  header.site { position:fixed; inset:var(--rb) 0 auto; z-index:50; color:var(--white); transition:background .4s, height .4s; }
+  header.site.solid { background:var(--black); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
+  header.site .wrap { height:var(--head); display:flex; align-items:center; justify-content:space-between; gap:24px; }
+  .logo { display:block; line-height:0; }
+  .logo img { display:block; height:clamp(15px, 1.35vw, 20px); width:auto; }
+  nav.main { display:none; gap:clamp(20px, 2.6vw, 44px); font-size:11px; letter-spacing:.24em; text-transform:uppercase; }
+  nav.main a { opacity:.75; transition:opacity .3s; } nav.main a:hover { opacity:1; }
+  .h-right { display:flex; align-items:center; gap:14px; }
+  .h-cta { display:none; }
+  .lang { display:flex; border:1px solid rgba(255,255,255,.4); font-size:10px; letter-spacing:.2em; }
+  .lang button { padding:8px 10px; opacity:.6; } .lang button[aria-pressed="true"] { background:var(--white); color:var(--black); opacity:1; }
+  .burger { width:44px; height:44px; display:grid; place-content:center; gap:6px; }
+  .burger span { width:22px; height:1px; background:currentColor; }
+  @media (min-width:1100px){ nav.main { display:flex; } .h-cta { display:inline-flex; min-height:42px; padding:0 22px; } .burger { display:none; } }
+  .menu { position:fixed; inset:0; z-index:70; background:var(--black); color:var(--white); display:flex; flex-direction:column; justify-content:center; padding:var(--g); gap:8px; transform:translateY(-100%); transition:transform .5s cubic-bezier(.7,0,.2,1); }
+  .menu.open { transform:none; }
+  .menu a { font-family:var(--serif); font-weight:300; font-size:clamp(2.4rem, 11vw, 3.4rem); line-height:1.2; }
+  .menu .close { position:absolute; top:calc(var(--rb) + (var(--head) - 44px)/2); right:var(--g); width:44px; height:44px; font-size:28px; font-weight:200; }
+
+  /* ---------- Hero: carrusel de fondo ---------- */
+  .hero { position:relative; height:100svh; min-height:560px; background:var(--black); color:var(--white); overflow:hidden; }
+  .slide { position:absolute; inset:0; opacity:0; transition:opacity 1.6s ease; }
+  .slide.on { opacity:1; }
+  .slide img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transform:scale(1.08); }
+  .slide.on img { animation:kb 7.5s linear both; }
+  @keyframes kb { from { transform:scale(1.08); } to { transform:scale(1); } }
+  .slide .m { display:none; }
+  @media (max-aspect-ratio:4/5){ .slide .d { display:none; } .slide .m { display:block; } }
+  .hero::after { content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(10,10,10,.88) 0%, rgba(10,10,10,.35) 45%, rgba(10,10,10,.45) 100%); pointer-events:none; }
+  @media (max-width:899px){ .hero::after { background:linear-gradient(to top, rgba(10,10,10,.94) 0%, rgba(10,10,10,.82) 38%, rgba(10,10,10,.45) 62%, rgba(10,10,10,.35) 100%); } }
+  .hero .content { position:absolute; inset:0; z-index:2; display:flex; flex-direction:column; justify-content:flex-end; padding-top:calc(var(--rb) + var(--head)); padding-bottom:clamp(40px, 8svh, 80px); }
+  .hero h1 { font-size:clamp(2.6rem, min(6.4vw, 9.6svh), 6.6rem); max-width:14ch; margin-top:clamp(18px, 3svh, 28px); }
+  .hero .lead { margin-top:clamp(16px, 3svh, 28px); max-width:34rem; font-size:clamp(15px, 1.2vw, 18px); color:rgba(255,255,255,.78); }
+  .hero .row { margin-top:clamp(24px, 5svh, 48px); display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:28px; }
+  .hero .actions { display:flex; flex-wrap:wrap; gap:12px; }
+  .hero .actions .btn { flex:1 1 auto; }
+  @media (max-width:899px){ .hero .content { padding-bottom:calc(40px + env(safe-area-inset-bottom)); } .hero h1 { font-size:clamp(2.3rem, 10vw, 2.9rem); } }
+  @keyframes bar { to { transform:scaleX(1); } }
+  .fade { animation:fade 1.4s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes fade { from { opacity:0; transform:translateY(24px); } }
+
+  /* ---------- Intro + servicios ---------- */
+  /* Mitad izquierda negra (fotos) a sangre; mitad derecha blanca (texto). Crece si el contenido no entra: nunca corta. */
+  .intro { display:grid; background:var(--white); }
+  /* Marco negro parejo: mismo margen a los costados y abajo; arriba, el mismo margen debajo del encabezado */
+  .intro-media { --m:var(--g); background:var(--black); display:grid; grid-template-columns:1.55fr 1fr; gap:8px; height:clamp(290px, 34svh, 340px); padding:calc(var(--rb) + var(--head) + 16px) var(--m) 16px; }
+  .intro-media figure { position:relative; overflow:hidden; margin:0; }
+  .intro-media img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform 1.6s cubic-bezier(.2,.7,.2,1); }
+  .intro-media figure:hover img { transform:scale(1.04); }
+  .intro-media .a img { object-position:50% 72%; }
+  .intro-body { padding:22px var(--g) 28px; display:flex; flex-direction:column; }
+  .intro .label { display:flex; align-items:center; gap:16px; }
+  .intro .label .eyebrow::before { display:none; }
+  .rv-logo { flex:0 0 auto; background:var(--black); display:grid; place-items:center; padding:12px 16px; }
+  .rv-logo img { display:block; width:104px; height:auto; }
+  .intro h2 { margin-top:14px; font-size:clamp(1.55rem, 6.2vw, 1.85rem); }
+  .intro .p { margin-top:10px; font-size:13.5px; }
+  .services { margin-top:14px; border-top:1px solid var(--line); }
+  .services a { display:grid; grid-template-columns:60px 1fr auto; gap:14px; align-items:center; padding:8px 0; border-bottom:1px solid var(--line); }
+  .services .th { position:relative; width:60px; aspect-ratio:1; overflow:hidden; background:var(--black); }
+  .services .th img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform 1.2s cubic-bezier(.2,.7,.2,1); }
+  .services a:hover .th img { transform:scale(1.08); }
+  .services .n { font-size:10px; letter-spacing:.24em; color:var(--grey); }
+  .services h3 { font-family:var(--serif); font-weight:300; font-size:1.5rem; line-height:1.05; margin-top:2px; }
+  .services p { font-size:12.5px; margin-top:3px; color:var(--grey); line-height:1.4; }
+  .services .ar { font-size:18px; transition:transform .3s; }
+  .services a:hover .ar { transform:translateX(6px); }
+  @media (min-width:900px){
+    .intro { grid-template-columns:1fr 1fr; }
+    .intro-media { --m:min(var(--g), 7svh); height:auto; grid-template-columns:1.6fr 1fr; gap:clamp(8px, .9vw, 14px); padding:calc(var(--rb) + var(--head) + var(--m)) var(--m) var(--m) var(--g); }
+    .intro-body { justify-content:center; padding:var(--top) var(--g) var(--sec-y) clamp(32px, 4.5vw, 80px); }
+    .rv-logo { padding:clamp(12px, 1.4svh, 18px) clamp(16px, 1.4vw, 24px); }
+    .rv-logo img { width:clamp(112px, 8.4vw, 150px); }
+    .intro h2 { margin-top:clamp(14px, 2.4svh, 24px); font-size:clamp(1.8rem, min(2.9vw, 5svh), 3.3rem); }
+    .intro .p { margin-top:clamp(10px, 1.8svh, 16px); font-size:clamp(14px, 1.05vw, 16.5px); }
+    .services { margin-top:clamp(16px, 3.4svh, 40px); }
+    .services a { grid-template-columns:clamp(60px, min(6.2vw, 10.5svh), 100px) 1fr auto; gap:clamp(14px, 1.5vw, 26px); padding:clamp(8px, 1.5svh, 16px) 0; }
+    .services .th { width:100%; }
+    .services h3 { font-size:clamp(1.4rem, min(1.9vw, 3.4svh), 2.1rem); }
+    .services p { font-size:clamp(12.5px, .95vw, 14px); }
+  }
+
+  /* ---------- Universos ---------- */
+  .universes { display:grid; height:100svh; min-height:600px; }
+  @media (min-width:900px){ .universes { grid-template-columns:1fr 1fr; } }
+  .universe { position:relative; display:flex; align-items:flex-end; overflow:hidden; color:var(--white); background:var(--black); min-height:0; }
+  .universe img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform 1.8s cubic-bezier(.2,.7,.2,1); }
+  .universe:hover img { transform:scale(1.04); }
+  .universe::after { content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(10,10,10,.86), rgba(10,10,10,.1) 65%); }
+  .universe .txt { position:relative; z-index:1; width:100%; padding:0 var(--g) clamp(28px, 6svh, 64px); }
+  .universe:nth-child(2) .txt { padding-left:var(--g); }
+  @media (min-width:900px){ .universe:nth-child(2) .txt { padding-left:clamp(24px, 3vw, 56px); } .universe:first-child .txt { padding-right:clamp(24px, 3vw, 56px); } }
+  .universe .k { font-size:10px; letter-spacing:.32em; text-transform:uppercase; opacity:.75; }
+  .universe h3 { font-family:var(--serif); font-weight:300; font-size:clamp(2.6rem, min(5vw, 8svh), 4.8rem); line-height:1; margin-top:10px; }
+  .universe p { margin-top:14px; max-width:28rem; font-size:clamp(14px, 1.05vw, 16px); color:rgba(255,255,255,.78); }
+  .universe .go { display:inline-block; margin-top:20px; font-size:11px; letter-spacing:.24em; text-transform:uppercase; border-bottom:1px solid rgba(255,255,255,.5); padding-bottom:4px; }
+
+  /* ---------- Films ---------- */
+  .films-sec { background:var(--black); color:var(--white); display:flex; flex-direction:column; justify-content:center; padding-block:var(--top) var(--sec-y); }
+  .sec-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:20px; margin-bottom:clamp(24px, 5svh, 56px); }
+  .sec-head .display { margin-top:16px; }
+  .films { display:flex; gap:var(--col-gap); overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; margin-inline:calc(var(--g) * -1); padding-inline:var(--g); scroll-padding-inline:var(--g); }
+  .films::-webkit-scrollbar { display:none; }
+  .film { position:relative; flex:0 0 auto; height:min(58svh, calc((100vw - 2 * var(--g)) * .72 * 16 / 9)); aspect-ratio:9/16; scroll-snap-align:start; overflow:hidden; background:#111; cursor:pointer; text-align:left; }
+  @media (min-width:900px){ .films { display:grid; grid-template-columns:repeat(4, 1fr); overflow:visible; margin-inline:0; padding-inline:0; } .film { height:auto; max-height:56svh; width:100%; } }
+  .film img, .film video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .film video { opacity:0; transition:opacity .5s; } .film.playing video { opacity:1; }
+  .film::after { content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,.85), transparent 45%); }
+  .film .cap { position:absolute; inset:auto 0 0; padding:clamp(14px, 1.6vw, 22px); z-index:1; }
+  .film .cap small { display:block; font-size:10px; letter-spacing:.28em; text-transform:uppercase; opacity:.7; }
+  .film .cap strong { display:block; font-family:var(--serif); font-weight:300; font-size:clamp(20px, 1.8vw, 26px); line-height:1.15; margin-top:6px; }
+  .film .cap em { display:block; font-style:normal; font-size:10px; letter-spacing:.2em; text-transform:uppercase; opacity:.5; margin-top:4px; }
+  .film .play { position:absolute; top:14px; right:14px; z-index:1; width:40px; height:40px; border:1px solid rgba(255,255,255,.6); border-radius:50%; display:grid; place-items:center; }
+  .film .play::before { content:""; border-left:11px solid #fff; border-top:7px solid transparent; border-bottom:7px solid transparent; margin-left:3px; }
+  .hint { margin-top:18px; font-size:10px; letter-spacing:.18em; text-transform:uppercase; opacity:.5; }
+
+  /* ---------- Proceso ---------- */
+  .process-sec { background:var(--black); color:var(--white); display:flex; flex-direction:column; justify-content:center; padding-block:var(--top) var(--sec-y); overflow:hidden; }
+  .process-sec .wrap { display:flex; flex-direction:column; flex:1; min-height:0; }
+  .process-sec .sec-head { margin-bottom:clamp(18px, 3.4svh, 40px); }
+  .process-sec .sec-head p { max-width:30rem; font-size:14px; }
+  .process { list-style:none; display:flex; gap:12px; flex:1; min-height:0; overflow-x:auto; scroll-snap-type:x mandatory; margin-inline:calc(var(--g) * -1); padding-inline:var(--g); scroll-padding-inline:var(--g); scrollbar-width:none; }
+  .process::-webkit-scrollbar { display:none; }
+  .process li { flex:0 0 78%; scroll-snap-align:start; display:flex; flex-direction:column; min-height:0; }
+  .process figure { position:relative; flex:1; min-height:0; overflow:hidden; background:var(--black); }
+  .process figure img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform 1.6s cubic-bezier(.2,.7,.2,1); }
+  .process figure { background:#1a1a1a; }
+  .process figure::after { content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(10,10,10,.6), rgba(10,10,10,0) 45%); }
+  .process li:hover figure img { transform:scale(1.05); }
+  .process .n { position:absolute; left:16px; bottom:10px; z-index:1; font-family:var(--serif); font-weight:300; font-size:clamp(48px, 5vw, 84px); line-height:1; color:var(--white); }
+  .process .step { padding-top:14px; border-top:1px solid rgba(255,255,255,.85); margin-top:14px; }
+  .process h4 { font-size:12px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; }
+  .process p { margin-top:8px; font-size:13px; color:rgba(255,255,255,.62); line-height:1.5; }
+  .process-sec .hint { margin-top:14px; }
+  @media (min-width:900px){
+    .process { display:grid; grid-template-columns:repeat(4, 1fr); gap:clamp(14px, 1.6vw, 28px); overflow:visible; margin-inline:0; padding-inline:0; }
+    .process li:nth-child(even) { padding-top:clamp(24px, 5svh, 56px); }
+    .process p { font-size:clamp(12.5px, .95vw, 14px); min-height:4.5em; }
+    .process-sec .hint { display:none; }
+  }
+
+  /* ---------- Mendoza ---------- */
+  .split { display:grid; grid-template-rows:56svh auto; background:var(--black); color:var(--white); min-height:100svh; }
+  @media (min-width:900px){ .split { grid-template-columns:7fr 5fr; grid-template-rows:none; height:100svh; } }
+  .split .media { position:relative; overflow:hidden; }
+  .split .media img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .split .txt { display:flex; flex-direction:column; justify-content:center; padding:clamp(36px, 6svh, 64px) var(--g); }
+  @media (min-width:900px){ .split .txt { padding:var(--head) var(--g) var(--head) clamp(32px, 4.5vw, 80px); } }
+  .split .display { margin-top:20px; }
+  .split p { margin-top:20px; color:rgba(255,255,255,.7); max-width:30rem; font-size:clamp(14px, 1.1vw, 17px); }
+
+  /* ---------- Portfolio ---------- */
+  .portfolio { padding-block:var(--top) var(--sec-y); background:var(--black); color:var(--white); }
+  .tabs { display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; max-width:100%; }
+  .tabs::-webkit-scrollbar { display:none; }
+  .tabs button { flex:0 0 auto; padding:10px 14px; font-size:10.5px; letter-spacing:.22em; text-transform:uppercase; color:rgba(255,255,255,.55); }
+  .tabs button[aria-pressed="true"] { background:var(--white); color:var(--black); }
+  .pgrid { display:grid; grid-template-columns:repeat(2, 1fr); gap:var(--col-gap); }
+  @media (min-width:900px){ .pgrid { grid-template-columns:repeat(4, 1fr); } }
+  .tile { position:relative; overflow:hidden; aspect-ratio:4/5; background:#111; color:var(--white); margin:0; }
+  .tile[hidden] { display:none; }
+  .tile img { width:100%; height:100%; object-fit:cover; transition:transform 1.6s cubic-bezier(.2,.7,.2,1); }
+  .tile:hover img { transform:scale(1.05); }
+  .tile::after { content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(10,10,10,.78), transparent 55%); }
+  .tile figcaption { position:absolute; inset:auto 0 0; z-index:1; padding:clamp(12px, 1.4vw, 20px); }
+  .tile small { font-size:9.5px; letter-spacing:.26em; text-transform:uppercase; opacity:.78; }
+  .tile strong { display:block; font-family:var(--serif); font-weight:300; font-size:clamp(16px, 1.55vw, 23px); line-height:1.15; margin-top:4px; }
+
+  /* ---------- Contacto ---------- */
+  .contact { background:var(--soft); display:flex; flex-direction:column; justify-content:center; padding-block:var(--top) var(--sec-y); }
+  .contact .left { grid-column:1/-1; display:contents; } .contact .left > * { grid-column:1/-1; } .contact .channels { order:3; }
+  @media (min-width:900px){ .contact .left { display:block; } .contact .channels { order:0; } }
+  .contact form { grid-column:1/-1; margin-top:28px; order:2; }
+  @media (min-width:900px){ .contact .left { grid-column:1/6; } .contact form { grid-column:7/13; margin-top:0; } }
+  .channels { margin-top:clamp(24px, 4svh, 40px); border-top:1px solid var(--line); }
+  .channels li { list-style:none; display:flex; justify-content:space-between; gap:16px; padding:14px 0; border-bottom:1px solid var(--line); font-size:13px; }
+  .channels span:first-child { font-size:10px; letter-spacing:.24em; text-transform:uppercase; color:var(--grey); padding-top:2px; }
+  .channels .tbd { color:var(--grey); font-style:italic; }
+  form { display:grid; grid-template-columns:1fr 1fr; gap:clamp(14px, 2.4svh, 24px) var(--col-gap); }
+  form .full { grid-column:1/-1; }
+  label { display:block; font-size:9.5px; letter-spacing:.24em; text-transform:uppercase; color:var(--grey); margin-bottom:4px; }
+  input, select, textarea { width:100%; border:0; border-bottom:1px solid rgba(10,10,10,.28); padding:9px 0; font:inherit; font-size:16px; background:transparent; color:var(--black); border-radius:0; outline:none; -webkit-appearance:none; appearance:none; }
+  input:focus, select:focus, textarea:focus { border-bottom-color:var(--black); }
+  textarea { resize:vertical; min-height:72px; }
+  .privacy { margin-top:12px; font-size:11.5px; color:var(--grey); line-height:1.5; }
+  .channels a { text-decoration:underline; text-underline-offset:4px; text-decoration-color:var(--line); }
+  .err { outline:1px solid var(--black); }
+  .sent { display:none; grid-column:1/-1; border:1px solid var(--black); padding:14px 16px; font-size:13px; }
+
+  footer { background:var(--black); color:rgba(255,255,255,.68); padding:clamp(48px, 8svh, 80px) 0 calc(28px + env(safe-area-inset-bottom)); font-size:13px; }
+  footer .top { display:flex; flex-wrap:wrap; gap:32px; justify-content:space-between; align-items:flex-end; }
+  footer .logo { color:var(--white); }
+  footer nav { display:flex; flex-wrap:wrap; gap:24px; font-size:11px; letter-spacing:.22em; text-transform:uppercase; }
+  footer .legal { margin-top:40px; padding-top:20px; border-top:1px solid var(--line-l); font-size:11px; opacity:.6; }
+
+
+  /* La animación de aparición solo corre si hay JavaScript: en vistas previas sin JS (WhatsApp, Archivos) todo se ve de entrada */
+  .js .reveal { opacity:0; transform:translateY(24px); transition:opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+  .js .reveal.in { opacity:1; transform:none; }
+  /* Sin JS el encabezado no puede cambiar al hacer scroll: queda negro siempre */
+  .no-js header.site { background:var(--black); }
+  @media (prefers-reduced-motion:reduce){ .reveal { opacity:1; transform:none; } .fade, .slide.on img { animation:none; } * { transition:none !important; } }
+</style>
+</head>
+<body>
+
+
+<header class="site" id="header">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Ricky Videla · Inicio"><img src="img/logo-ricky-videla.png" alt="Ricky Videla" width="816" height="89"></a>
+    <nav class="main" aria-label="Principal">
+      <a href="#servicios" data-en="Services">Servicios</a>
+      <a href="#films">Films</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#proceso" data-en="Process">Proceso</a>
+      <a href="#contacto" data-en="Contact">Contacto</a>
+    </nav>
+    <div class="h-right">
+      <a href="#contacto" class="btn btn-line-l h-cta" data-en="Check availability">Consultar disponibilidad</a>
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="burger" type="button" aria-label="Menú" aria-controls="menu" aria-expanded="false" id="burger"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <button class="close" type="button" aria-label="Cerrar" id="close">×</button>
+  <a href="#servicios" data-en="Services">Servicios</a>
+  <a href="#films">Films</a>
+  <a href="#portfolio">Portfolio</a>
+  <a href="#proceso" data-en="Process">Proceso</a>
+  <a href="#contacto" data-en="Contact">Contacto</a>
+</div>
+
+<main id="top">
+  <!-- 1 · HERO: carrusel de fotos a pantalla completa -->
+  <section class="hero" aria-label="Portada">
+    <div class="slide on"><img class="d" src="img/fuegos-artificiales-1920.jpg" alt="Novia del brazo de su padre mientras estallan fuegos artificiales" data-en-alt="Bride on her father&#x27;s arm as fireworks burst" fetchpriority="high"><img class="m" src="img/escenario-vinedos-aereo-1320.jpg" alt="Vista aérea de un escenario con pantalla LED entre viñedos" data-en-alt="Aerial view of a stage with an LED screen among vineyards" fetchpriority="high"></div>
+    <div class="slide"><img class="d" src="img/salon-arana-pista-1920.jpg" alt="Salón con araña monumental, bola de espejos y pista damero" data-en-alt="Ballroom with a monumental chandelier, mirror ball and checkered dance floor" loading="lazy"><img class="m" src="img/centro-de-mesa-lago-1320.jpg" alt="Arreglo de flores blancas con velas frente al lago" data-en-alt="White floral arrangement with candles by the lake" loading="lazy"></div>
+    <div class="slide"><img class="d" src="img/carpas-cordillera-1920.jpg" alt="Carpas de cristal con la cordillera de los Andes de fondo" data-en-alt="Glass marquees with the Andes in the background" loading="lazy"><img class="m" src="img/haces-de-luz-noche-1320.jpg" alt="Abanico de haces de luz sobre el escenario de noche" data-en-alt="Fan of light beams over the stage at night" loading="lazy"></div>
+    <div class="slide"><img class="d" src="img/fiesta-laseres-mascaras-1920.jpg" alt="Invitados con antifaces bailando bajo una trama de láseres" data-en-alt="Masked guests dancing under a web of lasers" loading="lazy"><img class="m" src="img/show-cabaret-plumas-1320.jpg" alt="Elenco de cabaret con tocados de plumas" data-en-alt="Cabaret cast with feather headdresses" loading="lazy"></div>
+    <div class="slide"><img class="d" src="img/carpa-flores-suspendidas-1920.jpg" alt="Carpa de cristal con flores de papel suspendidas" data-en-alt="Glass marquee with suspended paper flowers" loading="lazy"><img class="m" src="img/haces-de-luz-escenario-1320.jpg" alt="Haces de luz sobre el escenario y el público" data-en-alt="Light beams over the stage and the audience" loading="lazy"></div>
+    <div class="slide"><img class="d" src="img/evento-estacionamiento-gobos-1920.jpg" alt="Espacio industrial iluminado con círculos de luz sobre el piso" data-en-alt="Industrial space lit with circles of light on the floor" loading="lazy"><img class="m" src="img/proyeccion-luz-techo-1320.jpg" alt="Haces de luz proyectados sobre el techo" data-en-alt="Light beams projected onto the ceiling" loading="lazy"></div>
+    <div class="slide"><img class="d" src="img/instalacion-origami-mesas-1920.jpg" alt="Instalación de papel plegado iluminada sobre mesas largas" data-en-alt="Lit folded-paper installation above long tables" loading="lazy"><img class="m" src="img/arreglo-floral-blanco-1320.jpg" alt="Mesa con arreglos florales blancos y velas" data-en-alt="Table with white floral arrangements and candles" loading="lazy"></div>
+    <div class="wrap content">
+      <div class="fade">
+        <p class="eyebrow" data-en="Mendoza · Weddings · Corporate · Social">Mendoza · Weddings · Corporate · Social</p>
+        <h1 class="display" data-en="Celebrations remembered with <em>every sense</em>">Celebraciones que se recuerdan con <em>todos los sentidos</em></h1>
+        <p class="lead" data-en="Not every story needs a script. From production, we create the setting where each one finds its moment.">No todas las historias necesitan un guion. Desde la producción, creamos el escenario para que cada una encuentre su momento.</p>
+      </div>
+      <div class="row">
+        <div class="actions">
+          <a class="btn btn-light" href="#contacto" data-en="Check availability">Consultar disponibilidad</a>
+          <a class="btn btn-line-l" href="#portfolio" data-en="View work">Ver trabajos</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · INTRO + SERVICIOS -->
+  <section class="screen intro" id="servicios">
+    <div class="intro-media reveal">
+      <figure class="a"><img src="img/rosas-blancas-lamparas-1400.jpg" alt="Rosas blancas y lámparas doradas sobre mesas en penumbra" data-en-alt="White roses and gold lamps on tables in low light" loading="lazy"></figure>
+      <figure class="b"><img src="img/artista-plumas-steampunk-1400.jpg" alt="Artista con vestuario steampunk entre plumas blancas" data-en-alt="Performer in steampunk costume framed by white feathers" loading="lazy"></figure>
+    </div>
+    <div class="intro-body reveal">
+      <div class="label"><span class="rv-logo"><img src="img/logo-ricky-videla.png" alt="Logo Ricky Videla" width="816" height="89"></span><p class="eyebrow">Event manager</p></div>
+      <h2 class="display" data-en="Every event is a unique production: one idea, one team and hundreds of details <em>no one should notice</em>.">Cada evento es una producción única: una idea, un equipo y cientos de detalles que <em>nadie debería notar</em>.</h2>
+      <p class="p muted" data-en="Ricky Videla, event manager. Social and corporate events, weddings, art &amp; culture events and brand ambassadors, under one direction.">Ricky Videla, event manager. Eventos sociales y corporativos, weddings, eventos de arte y cultura y embajadores de marcas, bajo una misma dirección.</p>
+          <nav class="services" aria-label="Servicios">
+            <a href="#portfolio"><span class="th"><img src="img/arreglo-floral-blanco-1400.jpg" alt="" loading="lazy"></span><span><span class="n">01</span><h3>Weddings</h3><p data-en="Weddings and destination weddings among vineyards and mountains.">Bodas y destination weddings entre viñedos y montañas.</p></span><span class="ar" aria-hidden="true">→</span></a>
+            <a href="#portfolio"><span class="th"><img src="img/galpon-azul-montaje-1400.jpg" alt="" loading="lazy"></span><span><span class="n">02</span><h3 data-en="Corporate">Corporativos</h3><p data-en="Launches, openings and brand presentations, with staging, lighting and technical production.">Lanzamientos, aperturas y presentaciones de marca, con escenografía, iluminación y técnica.</p></span><span class="ar" aria-hidden="true">→</span></a>
+            <a href="#portfolio"><span class="th"><img src="img/bailarines-cabaret-escalera-1400.jpg" alt="" loading="lazy"></span><span><span class="n">03</span><h3 data-en="Social">Sociales</h3><p data-en="Sweet fifteens, baptisms and private celebrations with the same care.">Cumpleaños de 15, bautismos y celebraciones privadas con la misma dedicación.</p></span><span class="ar" aria-hidden="true">→</span></a>
+          </nav>
+    </div>
+  </section>
+
+  <!-- 3 · UNIVERSOS -->
+  <section class="universes">
+    <a class="universe" href="#contacto">
+      <img src="img/carpa-flores-suspendidas-1400.jpg" alt="Carpa de cristal con flores de papel suspendidas y arreglos florales blancos" loading="lazy">
+      <div class="txt"><p class="k" data-en="Universe I">Universo I</p><h3>Weddings</h3><p data-en="Emotion, editorial aesthetics and flawless planning, with Mendoza as the backdrop.">Emoción, estética editorial y una planificación impecable, con Mendoza como escenario.</p><span class="go" data-en="Plan your wedding">Planificar su boda</span></div>
+    </a>
+    <a class="universe" href="#contacto">
+      <img src="img/escenario-vinedos-aereo-1400.jpg" alt="Vista aérea de un escenario con pantalla LED entre viñedos" loading="lazy" style="object-position:50% 62%">
+      <div class="txt"><p class="k" data-en="Universe II">Universo II</p><h3>Corporate &amp; Social</h3><p data-en="Experiences out of the ordinary: brand launches, ambiances, lighting installations and art &amp; culture events.">Experiencias fuera de lo convencional: lanzamientos, ambientaciones, intervenciones lumínicas y eventos de arte y cultura.</p><span class="go" data-en="Request a proposal">Pedir propuesta</span></div>
+    </a>
+  </section>
+
+  <!-- 4 · FILMS -->
+  <section class="screen films-sec on-dark" id="films">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><p class="eyebrow">Films</p><h2 class="display h2" data-en="Weddings in motion">Bodas en movimiento</h2></div>
+        <p class="muted" style="max-width:26rem;font-size:14px" data-en="Real films of weddings produced by Ricky Videla.">Films reales de bodas producidas por Ricky Videla.</p>
+      </div>
+      <div class="films">
+        <button type="button" class="film" aria-label="Boda entre viñedos"><img src="img/film-04-720.jpg" alt="" loading="lazy"><video src="films/film-04-preview.mp4" muted loop playsinline preload="none"></video><span class="play"></span><span class="cap"><small data-en="Wedding">Boda</small><strong data-en="Wedding among vineyards">Boda entre viñedos</strong><em>Film: road.films</em></span></button>
+        <button type="button" class="film" aria-label="Preboda con la cordillera"><img src="img/film-02-720.jpg" alt="" loading="lazy"><video src="films/film-02-preview.mp4" muted loop playsinline preload="none"></video><span class="play"></span><span class="cap"><small data-en="Pre-wedding">Preboda</small><strong data-en="Pre-wedding by the Andes">Preboda con la cordillera</strong><em>Film: road.films</em></span></button>
+        <button type="button" class="film" aria-label="Ceremonia frente a los Andes"><img src="img/film-06-720.jpg" alt="" loading="lazy"><video src="films/film-06-preview.mp4" muted loop playsinline preload="none"></video><span class="play"></span><span class="cap"><small data-en="Wedding">Boda</small><strong data-en="Ceremony facing the Andes">Ceremonia frente a los Andes</strong><em>Film: road.films</em></span></button>
+        <button type="button" class="film" aria-label="Ceremonia al atardecer"><img src="img/film-07-720.jpg" alt="" loading="lazy"><video src="films/film-07-preview.mp4" muted loop playsinline preload="none"></video><span class="play"></span><span class="cap"><small data-en="Wedding">Boda</small><strong data-en="Sunset ceremony">Ceremonia al atardecer</strong></span></button>
+      </div>
+      <p class="hint" data-en="Hover (or tap) to preview · full films on the website">Pasá el mouse (o tocá) para ver un adelanto · films completos en la web</p>
+    </div>
+  </section>
+
+  <!-- 5 · PROCESO -->
+  <section class="screen process-sec on-dark" id="proceso">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><p class="eyebrow" data-en="How we work">Cómo trabajamos</p><h2 class="display h2" data-en="From the first conversation to the last toast">De la primera charla al último brindis</h2></div>
+        <p class="muted" data-en="Four stages, one team in charge from start to finish.">Cuatro etapas y un mismo equipo a cargo de principio a fin.</p>
+      </div>
+      <ol class="process reveal">
+        <li><figure><img src="img/mesa-flores-copas-1400.jpg" alt="Mesa con narcisos, velas y copas de cristal" data-en-alt="Table with daffodils, candles and crystal glasses" loading="lazy"><span class="n">01</span></figure><div class="step"><h4 data-en="Listen">Escuchar</h4><p data-en="A first meeting to understand the people behind the event, their style and what they want their guests to feel.">Una primera reunión para entender a las personas detrás del evento, su estilo y lo que quieren que sus invitados sientan.</p></div></li>
+        <li><figure><img src="img/centro-mesa-rosa-lampara-1400.jpg" alt="Centro de mesa con rosa y lámpara dorada" data-en-alt="Centrepiece with a rose and a gold lamp" loading="lazy"><span class="n">02</span></figure><div class="step"><h4 data-en="Design">Diseñar</h4><p data-en="Concept, styling, catering and technical production. A clear, itemized quote with defined terms.">Concepto, ambientación, gastronomía y técnica. Un presupuesto claro, por conceptos y con condiciones definidas.</p></div></li>
+        <li><figure><img src="img/proyeccion-luz-techo-1400.jpg" alt="Haces de luz proyectados sobre el techo" data-en-alt="Light beams projected onto the ceiling" loading="lazy"><span class="n">03</span></figure><div class="step"><h4 data-en="Produce">Producir</h4><p data-en="Supplier coordination, a minute-by-minute schedule, logistics and our own team in charge of every detail.">Coordinación de proveedores, cronograma minuto a minuto, logística y un equipo propio a cargo de cada detalle.</p></div></li>
+        <li><figure><img src="img/cantante-show-mascaras-1400.jpg" alt="Cantante con antifaz en un show en vivo" data-en-alt="Masked singer during a live show" loading="lazy"><span class="n">04</span></figure><div class="step"><h4 data-en="Accompany">Acompañar</h4><p data-en="On the day, the team takes care of everything so the hosts only have to live it.">El día del evento el equipo se ocupa de todo, para que los anfitriones solo tengan que vivirlo.</p></div></li>
+      </ol>
+      <p class="hint" data-en="Swipe to see the four stages →">Deslizá para ver las cuatro etapas →</p>
+    </div>
+  </section>
+
+  <!-- 6 · MENDOZA -->
+  <section class="split">
+    <div class="media"><img src="img/carpas-cordillera-1400.jpg" alt="Carpas de cristal en un parque con la cordillera de los Andes de fondo" loading="lazy"></div>
+    <div class="txt reveal">
+      <p class="eyebrow">Destination weddings</p>
+      <h2 class="display h2" data-en="Mendoza as the stage">Mendoza como escenario</h2>
+      <p data-en="Wineries, estates and the Andes as the backdrop. We coordinate the full experience for travelling guests: transfers, accommodation, activities and a celebration worthy of the place.">Bodegas, fincas y la cordillera de los Andes como telón de fondo. Coordinamos la experiencia completa para invitados que viajan: traslados, alojamiento, actividades y una celebración a la altura del lugar.</p>
+      <p data-en="Bilingual assistance for international guests.">Asistencia bilingüe para invitados del exterior.</p>
+    </div>
+  </section>
+
+  <!-- 7 · PORTFOLIO -->
+  <section class="portfolio on-dark" id="portfolio">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><p class="eyebrow">Portfolio</p><h2 class="display h2" data-en="Selected scenes">Escenas seleccionadas</h2></div>
+        <div class="tabs" role="group" aria-label="Filtrar">
+          <button type="button" data-f="all" aria-pressed="true" data-en="All">Todos</button>
+          <button type="button" data-f="Weddings" aria-pressed="false">Weddings</button>
+          <button type="button" data-f="Corporate" aria-pressed="false">Corporate</button>
+          <button type="button" data-f="Social" aria-pressed="false">Social</button>
+        </div>
+      </div>
+      <div class="pgrid" id="pgrid">
+        <figure class="tile" data-cat="Weddings"><img src="img/fuegos-artificiales-900.jpg" alt="Novia del brazo de su padre mientras estallan fuegos artificiales" data-en-alt="Bride on her father&#x27;s arm as fireworks burst" loading="lazy"><figcaption><small>Weddings</small><strong data-en="Fireworks at dusk">Fuegos artificiales al atardecer</strong></figcaption></figure>
+        <figure class="tile" data-cat="Social"><img src="img/fiesta-laseres-mascaras-900.jpg" alt="Invitados con antifaces bailando bajo una trama de láseres" data-en-alt="Masked guests dancing under a web of lasers" loading="lazy"><figcaption><small>Social</small><strong data-en="Masquerade under lasers">Fiesta de máscaras bajo láseres</strong></figcaption></figure>
+        <figure class="tile" data-cat="Corporate"><img src="img/escenario-vinedos-aereo-900.jpg" alt="Vista aérea de un escenario con pantalla LED entre viñedos" data-en-alt="Aerial view of a stage with an LED screen among vineyards" loading="lazy"><figcaption><small>Corporate</small><strong data-en="Stage among the vineyards">Escenario entre viñedos</strong></figcaption></figure>
+        <figure class="tile" data-cat="Weddings"><img src="img/centro-de-mesa-lago-900.jpg" alt="Arreglo de flores blancas con velas frente al lago" data-en-alt="White floral arrangement with candles by the lake" loading="lazy"><figcaption><small>Weddings</small><strong data-en="Centrepieces by the lake">Centros de mesa junto al lago</strong></figcaption></figure>
+        <figure class="tile" data-cat="Social"><img src="img/instalacion-origami-mesas-900.jpg" alt="Instalación de papel plegado iluminada sobre mesas largas" data-en-alt="Lit folded-paper installation above long tables" loading="lazy"><figcaption><small>Social</small><strong data-en="Origami above long tables">Origami sobre mesas largas</strong></figcaption></figure>
+        <figure class="tile" data-cat="Corporate"><img src="img/lounge-carpa-cristal-900.jpg" alt="Lounge de sillones blancos bajo una carpa de cristal" data-en-alt="Lounge of white armchairs under a glass marquee" loading="lazy"><figcaption><small>Corporate</small><strong data-en="Lounge under a glass marquee">Lounge bajo carpa de cristal</strong></figcaption></figure>
+        <figure class="tile" data-cat="Weddings"><img src="img/carpa-flores-suspendidas-900.jpg" alt="Carpa de cristal con flores de papel suspendidas" data-en-alt="Glass marquee with suspended paper flowers" loading="lazy"><figcaption><small>Weddings</small><strong data-en="Suspended flowers">Flores suspendidas</strong></figcaption></figure>
+        <figure class="tile" data-cat="Social"><img src="img/salon-arana-pista-900.jpg" alt="Salón con araña monumental, bola de espejos y pista damero" data-en-alt="Ballroom with a monumental chandelier, mirror ball and checkered dance floor" loading="lazy"><figcaption><small>Social</small><strong data-en="Chandelier and checkered floor">Araña y pista damero</strong></figcaption></figure>
+        <figure class="tile" data-cat="Corporate"><img src="img/haces-de-luz-escenario-900.jpg" alt="Haces de luz sobre el escenario y el público" data-en-alt="Light beams over the stage and the audience" loading="lazy"><figcaption><small>Corporate</small><strong data-en="Light beams over the stage">Haces de luz sobre el escenario</strong></figcaption></figure>
+        <figure class="tile" data-cat="Weddings"><img src="img/arreglo-floral-blanco-900.jpg" alt="Mesa con arreglos florales blancos y velas" data-en-alt="Table with white floral arrangements and candles" loading="lazy"><figcaption><small>Weddings</small><strong data-en="Table with white flowers">Mesa con flores blancas</strong></figcaption></figure>
+        <figure class="tile" data-cat="Social"><img src="img/barra-espejada-bola-900.jpg" alt="Barra espejada con bola de espejos" data-en-alt="Mirrored bar with a mirror ball" loading="lazy"><figcaption><small>Social</small><strong data-en="Mirrored bar">Barra espejada</strong></figcaption></figure>
+        <figure class="tile" data-cat="Corporate"><img src="img/llegada-invitados-bodega-900.jpg" alt="Invitados llegando a una bodega" data-en-alt="Guests arriving at a winery" loading="lazy"><figcaption><small>Corporate</small><strong data-en="Guest arrival">Llegada de invitados</strong></figcaption></figure>
+        <figure class="tile" data-cat="Social"><img src="img/show-cabaret-plumas-900.jpg" alt="Elenco de cabaret con tocados de plumas" data-en-alt="Cabaret cast with feather headdresses" loading="lazy"><figcaption><small>Social</small><strong data-en="Cabaret show">Show de cabaret</strong></figcaption></figure>
+        <figure class="tile" data-cat="Corporate"><img src="img/auto-clasico-mesas-900.jpg" alt="Auto clásico entre mesas con lámparas encendidas" data-en-alt="Classic car among tables with lit lamps" loading="lazy"><figcaption><small>Corporate</small><strong data-en="Dinner with a classic car">Cena con auto clásico</strong></figcaption></figure>
+        <figure class="tile" data-cat="Social"><img src="img/artista-cabaret-bn-900.jpg" alt="Artista de cabaret en escena, en blanco y negro" data-en-alt="Cabaret performer on stage, in black and white" loading="lazy"><figcaption><small>Social</small><strong data-en="Performer on stage">Artista en escena</strong></figcaption></figure>
+        <figure class="tile" data-cat="Corporate"><img src="img/evento-estacionamiento-gobos-900.jpg" alt="Espacio industrial iluminado con círculos de luz sobre el piso" data-en-alt="Industrial space lit with circles of light on the floor" loading="lazy"><figcaption><small>Corporate</small><strong data-en="Industrial space transformed">Espacio industrial transformado</strong></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · CONTACTO -->
+  <section class="screen contact" id="contacto">
+    <div class="wrap grid12">
+      <div class="left reveal">
+        <p class="eyebrow" data-en="Inquiries">Consultas</p>
+        <h2 class="display h2" style="margin-top:16px" data-en="Tell us what you want to <em>celebrate</em>">Contanos qué querés <em>celebrar</em></h2>
+        <p class="muted" style="margin-top:20px;max-width:26rem" data-en="We answer every inquiry personally. A first conversation, with no commitment, to understand your event.">Respondemos cada consulta de forma personal. Una primera conversación, sin compromiso, para entender tu evento.</p>
+        <ul class="channels">
+          <li><span>WhatsApp</span><a href="https://wa.me/5492616605438" target="_blank" rel="noopener">+54 9 261 660-5438</a></li>
+          <li><span>Email</span><a href="mailto:rickyvidela@gmail.com">rickyvidela@gmail.com</a></li>
+          <li><span>Instagram</span><a href="https://www.instagram.com/rickyvidela/" target="_blank" rel="noopener">@rickyvidela</a></li>
+          <li><span data-en="Based in">Base</span><span>Mendoza, Argentina</span></li>
+        </ul>
+      </div>
+      <form id="form" novalidate>
+        <div><label for="n" data-en="Full name">Nombre y apellido</label><input id="n" autocomplete="name"></div>
+        <div><label for="e">Email</label><input id="e" type="email" autocomplete="email" inputmode="email"></div>
+        <div><label for="p" data-en="Phone / WhatsApp">Teléfono / WhatsApp</label><input id="p" type="tel" autocomplete="tel" inputmode="tel"></div>
+        <div><label for="t" data-en="Event type">Tipo de evento</label><select id="t"><option data-en="Wedding">Wedding</option><option data-en="Destination wedding">Destination wedding</option><option data-en="Corporate">Corporativo</option><option data-en="Sweet fifteen">Cumpleaños de 15</option><option data-en="Baptism">Bautismo</option><option data-en="Private event">Evento privado</option></select></div>
+        <div><label for="f" data-en="Estimated date">Fecha estimada</label><input id="f" type="date"></div>
+        <div><label for="g" data-en="Guests">Invitados</label><input id="g" type="number" min="1" inputmode="numeric"></div>
+        <div class="full"><label for="m" data-en="Tell us a bit more">Contanos un poco más</label><textarea id="m" rows="3"></textarea></div>
+        <div class="full"><button class="btn btn-dark" type="submit" data-en="Send via WhatsApp">Enviar por WhatsApp</button><p class="privacy" data-en="Your details are only used to answer your inquiry. The message opens in WhatsApp; nothing is stored on this site.">Tus datos se usan solo para responder tu consulta. El mensaje se abre en WhatsApp; este sitio no guarda nada.</p></div>
+        <p class="sent" id="sent" role="status" data-en="We opened WhatsApp with your inquiry. If it didn’t open, write to us at +54 9 261 660-5438.">Abrimos WhatsApp con tu consulta. Si no se abrió, escribinos al +54 9 261 660-5438.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div><span class="logo"><img src="img/logo-ricky-videla.png" alt="Ricky Videla" width="816" height="89"></span><p style="margin-top:16px;max-width:300px" data-en="Weddings, corporate events and social celebrations. Mendoza, Argentina.">Weddings, eventos corporativos y celebraciones sociales. Mendoza, Argentina.</p></div>
+      <nav><a href="#servicios" data-en="Services">Servicios</a><a href="#films">Films</a><a href="#portfolio">Portfolio</a><a href="#contacto" data-en="Contact">Contacto</a></nav>
+    </div>
+    <p class="legal">© 2026 Ricky Videla · Event manager · Mendoza, Argentina</p>
+  </div>
+</footer>
+
+
+<script>
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ---- Idioma ES / EN (se recuerda la elección) ----
+  function setLang(l) {
+    document.documentElement.lang = l === "en" ? "en" : "es-AR";
+    document.querySelectorAll("[data-en]").forEach((el) => {
+      if (el.dataset.es === undefined) el.dataset.es = el.innerHTML;
+      el.innerHTML = l === "en" ? el.dataset.en : el.dataset.es;
+    });
+    document.querySelectorAll("[data-en-alt]").forEach((el) => {
+      if (el.dataset.esAlt === undefined) el.dataset.esAlt = el.alt;
+      el.alt = l === "en" ? el.dataset.enAlt : el.dataset.esAlt;
+    });
+    document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
+    try { localStorage.setItem("rv-lang", l); } catch (e) {}
+  }
+  document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
+  let saved = null; try { saved = localStorage.getItem("rv-lang"); } catch (e) {}
+  if (saved === "en") setLang("en");
+
+  // ---- Header sólido al hacer scroll ----
+  const header = document.getElementById("header");
+  const onScroll = () => header.classList.toggle("solid", scrollY > 40);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  // ---- Menú móvil ----
+  const menu = document.getElementById("menu"), burger = document.getElementById("burger");
+  const toggleMenu = (open) => { menu.classList.toggle("open", open); menu.setAttribute("aria-hidden", String(!open)); burger.setAttribute("aria-expanded", String(open)); document.body.style.overflow = open ? "hidden" : ""; };
+  burger.addEventListener("click", () => toggleMenu(true));
+  document.getElementById("close").addEventListener("click", () => toggleMenu(false));
+  menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => toggleMenu(false)));
+
+  // ---- Carrusel del hero ----
+  // Solo pasan las fotos: sin número ni indicadores.
+  const slides = [...document.querySelectorAll(".slide")];
+  let cur = 0, timer;
+  function go(i) {
+    cur = (i + slides.length) % slides.length;
+    slides.forEach((s, j) => s.classList.toggle("on", j === cur));
+    clearTimeout(timer); if (!reduce) timer = setTimeout(() => go(cur + 1), 7000);
+  }
+  go(0);
+  // Deslizar con el dedo en móvil
+  let x0 = null; const hero = document.querySelector(".hero");
+  hero.addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
+  hero.addEventListener("touchend", (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1)); x0 = null; });
+
+  // ---- Aparición al hacer scroll ----
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0, rootMargin: "0px 0px 12% 0px" });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+  // ---- Adelantos de films: hover en escritorio, toque en móvil ----
+  document.querySelectorAll(".film").forEach((card) => {
+    const v = card.querySelector("video");
+    const play = () => { if (reduce) return; card.classList.add("playing"); v.play().catch(() => {}); };
+    const stop = () => { card.classList.remove("playing"); v.pause(); v.currentTime = 0; };
+    card.addEventListener("mouseenter", play); card.addEventListener("mouseleave", stop);
+    card.addEventListener("click", () => (card.classList.contains("playing") ? stop() : play()));
+  });
+
+  // ---- Filtro del portfolio ----
+  document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll(".tabs button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    document.querySelectorAll(".tile").forEach((t) => (t.hidden = b.dataset.f !== "all" && t.dataset.cat !== b.dataset.f));
+  }));
+
+  // ---- Formulario: arma la consulta y la abre en WhatsApp (el sitio no guarda datos) ----
+  document.getElementById("form").addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const v = (id) => document.getElementById(id).value.trim();
+    const en = document.documentElement.lang === "en";
+    const name = document.getElementById("n");
+    if (!v("n")) { name.classList.add("err"); name.focus(); return; }
+    name.classList.remove("err");
+    const t = document.getElementById("t");
+    const lines = [
+      en ? "Hi Ricky! I'd like to inquire about an event." : "¡Hola Ricky! Quiero consultar por un evento.",
+      (en ? "Name: " : "Nombre: ") + v("n"),
+      (en ? "Event: " : "Evento: ") + t.options[t.selectedIndex].text,
+    ];
+    if (v("f")) lines.push((en ? "Date: " : "Fecha: ") + v("f").split("-").reverse().join("/"));
+    if (v("g")) lines.push((en ? "Guests: " : "Invitados: ") + v("g"));
+    if (v("e")) lines.push("Email: " + v("e"));
+    if (v("p")) lines.push((en ? "Phone: " : "Teléfono: ") + v("p"));
+    if (v("m")) lines.push("", v("m"));
+    window.open("https://wa.me/5492616605438?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
+    document.getElementById("sent").style.display = "block";
+  });
+</script>
+</body>
+</html>
