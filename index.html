@@ -111,11 +111,13 @@
   /* Mitad izquierda negra (fotos) a sangre; mitad derecha blanca (texto). Crece si el contenido no entra: nunca corta. */
   .intro { display:grid; background:var(--white); }
   /* Marco negro parejo: mismo margen a los costados y abajo; arriba, el mismo margen debajo del encabezado */
-  .intro-media { --m:var(--g); background:var(--black); display:grid; grid-template-columns:1.55fr 1fr; gap:8px; height:clamp(290px, 34svh, 340px); padding:calc(var(--rb) + var(--head) + 16px) var(--m) 16px; }
+  .intro-media { --m:var(--g); background:var(--black); display:grid; grid-template-columns:1.2fr 1fr; grid-template-rows:1fr 1fr; gap:8px; height:clamp(290px, 34svh, 340px); padding:calc(var(--rb) + var(--head) + 16px) var(--m) 16px; }
   .intro-media figure { position:relative; overflow:hidden; margin:0; }
   .intro-media img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform 1.6s cubic-bezier(.2,.7,.2,1); }
   .intro-media figure:hover img { transform:scale(1.04); }
-  .intro-media .a img { object-position:50% 72%; }
+  .intro-media .a { grid-row:1 / 3; }
+  .intro-media .a img { object-position:50% 40%; }
+  .intro-media .b img { object-position:50% 62%; }
   .intro-body { padding:22px var(--g) 28px; display:flex; flex-direction:column; }
   .intro .label { display:flex; align-items:center; gap:16px; }
   .intro .label .eyebrow::before { display:none; }
@@ -135,7 +137,7 @@
   .services a:hover .ar { transform:translateX(6px); }
   @media (min-width:900px){
     .intro { grid-template-columns:1fr 1fr; }
-    .intro-media { --m:min(var(--g), 7svh); height:auto; grid-template-columns:1.6fr 1fr; gap:clamp(8px, .9vw, 14px); padding:calc(var(--rb) + var(--head) + var(--m)) var(--m) var(--m) var(--g); }
+    .intro-media { --m:min(var(--g), 7svh); height:auto; grid-template-columns:1.15fr 1fr; gap:clamp(8px, .9vw, 14px); padding:calc(var(--rb) + var(--head) + var(--m)) var(--m) var(--m) var(--g); }
     .intro-body { justify-content:center; padding:var(--top) var(--g) var(--sec-y) clamp(32px, 4.5vw, 80px); }
     .rv-logo { padding:clamp(12px, 1.4svh, 18px) clamp(16px, 1.4vw, 24px); }
     .rv-logo img { width:clamp(112px, 8.4vw, 150px); }
@@ -164,13 +166,13 @@
   .universe .go { display:inline-block; margin-top:20px; font-size:11px; letter-spacing:.24em; text-transform:uppercase; border-bottom:1px solid rgba(255,255,255,.5); padding-bottom:4px; }
 
   /* ---------- Films ---------- */
-  .films-sec { background:var(--black); color:var(--white); display:flex; flex-direction:column; justify-content:center; padding-block:var(--top) var(--sec-y); }
+  .films-sec { background:var(--black); color:var(--white); display:flex; flex-direction:column; justify-content:center; padding-block:var(--top) clamp(16px, 3svh, 32px); }
   .sec-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:20px; margin-bottom:clamp(24px, 5svh, 56px); }
   .sec-head .display { margin-top:16px; }
   .films { display:flex; gap:var(--col-gap); overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; margin-inline:calc(var(--g) * -1); padding-inline:var(--g); scroll-padding-inline:var(--g); }
   .films::-webkit-scrollbar { display:none; }
   .film { position:relative; flex:0 0 auto; height:min(58svh, calc((100vw - 2 * var(--g)) * .72 * 16 / 9)); aspect-ratio:9/16; scroll-snap-align:start; overflow:hidden; background:#111; cursor:pointer; text-align:left; }
-  @media (min-width:900px){ .films { display:grid; grid-template-columns:repeat(4, 1fr); overflow:visible; margin-inline:0; padding-inline:0; } .film { height:auto; max-height:56svh; width:100%; } }
+  @media (min-width:900px){ .films { display:grid; grid-template-columns:repeat(4, 1fr); overflow:visible; margin-inline:0; padding-inline:0; } .film { height:auto; max-height:64svh; width:100%; } }
   .film img, .film video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
   .film video { opacity:0; transition:opacity .5s; } .film.playing video { opacity:1; }
   .film::after { content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,.85), transparent 45%); }
@@ -183,7 +185,7 @@
   .hint { margin-top:18px; font-size:10px; letter-spacing:.18em; text-transform:uppercase; opacity:.5; }
 
   /* ---------- Proceso ---------- */
-  .process-sec { background:var(--black); color:var(--white); display:flex; flex-direction:column; justify-content:center; padding-block:var(--top) var(--sec-y); overflow:hidden; }
+  .process-sec { background:var(--black); color:var(--white); display:flex; flex-direction:column; justify-content:center; padding-block:calc(var(--rb) + var(--head) + clamp(8px, 2svh, 20px)) var(--sec-y); overflow:hidden; }
   .process-sec .wrap { display:flex; flex-direction:column; flex:1; min-height:0; }
   .process-sec .sec-head { margin-bottom:clamp(18px, 3.4svh, 40px); }
   .process-sec .sec-head p { max-width:30rem; font-size:14px; }
@@ -202,7 +204,6 @@
   .process-sec .hint { margin-top:14px; }
   @media (min-width:900px){
     .process { display:grid; grid-template-columns:repeat(4, 1fr); gap:clamp(14px, 1.6vw, 28px); overflow:visible; margin-inline:0; padding-inline:0; }
-    .process li:nth-child(even) { padding-top:clamp(24px, 5svh, 56px); }
     .process p { font-size:clamp(12.5px, .95vw, 14px); min-height:4.5em; }
     .process-sec .hint { display:none; }
   }
@@ -331,8 +332,9 @@
   <!-- 2 · INTRO + SERVICIOS -->
   <section class="screen intro" id="servicios">
     <div class="intro-media reveal">
-      <figure class="a"><img src="rosas-blancas-lamparas-1400.jpg" alt="Rosas blancas y lámparas doradas sobre mesas en penumbra" data-en-alt="White roses and gold lamps on tables in low light" loading="lazy"></figure>
-      <figure class="b"><img src="artista-plumas-steampunk-1400.jpg" alt="Artista con vestuario steampunk entre plumas blancas" data-en-alt="Performer in steampunk costume framed by white feathers" loading="lazy"></figure>
+      <figure class="a"><img src="techo-carpa-flores-1400.jpg" alt="Flores de papel suspendidas del techo transparente de la carpa a contraluz" data-en-alt="Paper flowers hanging from the transparent marquee roof, backlit" loading="lazy"></figure>
+      <figure class="b"><img src="auto-clasico-mesas-1400.jpg" alt="Auto clásico entre mesas con lámparas encendidas" data-en-alt="Classic car among tables with lit lamps" loading="lazy"></figure>
+      <figure class="c"><img src="barra-espejada-bola-1400.jpg" alt="Barra espejada con bola de espejos" data-en-alt="Mirrored bar with a mirror ball" loading="lazy"></figure>
     </div>
     <div class="intro-body reveal">
       <div class="label"><span class="rv-logo"><img src="logo-ricky-videla.png" alt="Logo Ricky Videla" width="816" height="89"></span><p class="eyebrow">Event manager</p></div>
@@ -426,10 +428,10 @@
         <figure class="tile" data-cat="Social"><img src="salon-arana-pista-900.jpg" alt="Salón con araña monumental, bola de espejos y pista damero" data-en-alt="Ballroom with a monumental chandelier, mirror ball and checkered dance floor" loading="lazy"><figcaption><small>Social</small><strong data-en="Chandelier and checkered floor">Araña y pista damero</strong></figcaption></figure>
         <figure class="tile" data-cat="Corporate"><img src="haces-de-luz-escenario-900.jpg" alt="Haces de luz sobre el escenario y el público" data-en-alt="Light beams over the stage and the audience" loading="lazy"><figcaption><small>Corporate</small><strong data-en="Light beams over the stage">Haces de luz sobre el escenario</strong></figcaption></figure>
         <figure class="tile" data-cat="Weddings"><img src="arreglo-floral-blanco-900.jpg" alt="Mesa con arreglos florales blancos y velas" data-en-alt="Table with white floral arrangements and candles" loading="lazy"><figcaption><small>Weddings</small><strong data-en="Table with white flowers">Mesa con flores blancas</strong></figcaption></figure>
-        <figure class="tile" data-cat="Social"><img src="barra-espejada-bola-900.jpg" alt="Barra espejada con bola de espejos" data-en-alt="Mirrored bar with a mirror ball" loading="lazy"><figcaption><small>Social</small><strong data-en="Mirrored bar">Barra espejada</strong></figcaption></figure>
+        <figure class="tile" data-cat="Social"><img src="artista-plumas-steampunk-900.jpg" alt="Artista con vestuario steampunk entre plumas blancas" data-en-alt="Performer in steampunk costume framed by white feathers" loading="lazy"><figcaption><small>Social</small><strong data-en="Performer among feathers">Artista entre plumas</strong></figcaption></figure>
         <figure class="tile" data-cat="Corporate"><img src="llegada-invitados-bodega-900.jpg" alt="Invitados llegando a una bodega" data-en-alt="Guests arriving at a winery" loading="lazy"><figcaption><small>Corporate</small><strong data-en="Guest arrival">Llegada de invitados</strong></figcaption></figure>
         <figure class="tile" data-cat="Social"><img src="show-cabaret-plumas-900.jpg" alt="Elenco de cabaret con tocados de plumas" data-en-alt="Cabaret cast with feather headdresses" loading="lazy"><figcaption><small>Social</small><strong data-en="Cabaret show">Show de cabaret</strong></figcaption></figure>
-        <figure class="tile" data-cat="Corporate"><img src="auto-clasico-mesas-900.jpg" alt="Auto clásico entre mesas con lámparas encendidas" data-en-alt="Classic car among tables with lit lamps" loading="lazy"><figcaption><small>Corporate</small><strong data-en="Dinner with a classic car">Cena con auto clásico</strong></figcaption></figure>
+        <figure class="tile" data-cat="Social"><img src="rosas-blancas-lamparas-900.jpg" alt="Rosas blancas y lámparas doradas sobre mesas en penumbra" data-en-alt="White roses and gold lamps on tables in low light" loading="lazy"><figcaption><small>Social</small><strong data-en="White roses and lamps">Rosas blancas y lámparas</strong></figcaption></figure>
         <figure class="tile" data-cat="Social"><img src="artista-cabaret-bn-900.jpg" alt="Artista de cabaret en escena, en blanco y negro" data-en-alt="Cabaret performer on stage, in black and white" loading="lazy"><figcaption><small>Social</small><strong data-en="Performer on stage">Artista en escena</strong></figcaption></figure>
         <figure class="tile" data-cat="Corporate"><img src="evento-estacionamiento-gobos-900.jpg" alt="Espacio industrial iluminado con círculos de luz sobre el piso" data-en-alt="Industrial space lit with circles of light on the floor" loading="lazy"><figcaption><small>Corporate</small><strong data-en="Industrial space transformed">Espacio industrial transformado</strong></figcaption></figure>
       </div>
